@@ -1,6 +1,6 @@
 # HGRI · Heterogeneity-Guided Neural Representation Intervention
 
-**English** · [中文报告](README.zh-CN.md) · [Day-level evidence](results/diagnose_strategy_s42/cases.csv) · [All strategies](results/joint_s42_01/summary.csv) · [Interactive report file](index.html)
+**English** · [中文报告](README.zh-CN.md) · **[Open interactive report](https://allennella.github.io/HGRI/)** · [Day-level evidence](results/diagnose_strategy_s42/cases.csv) · [All strategies](results/joint_s42_01/summary.csv)
 
 A neural speech decoder can make more mistakes on a new recording day. Can a few prompted sentences reveal what has changed since training, where to intervene and how strongly to correct it?
 

@@ -1,6 +1,6 @@
 # HGRI ｜异质性驱动的神经表征干预
 
-[English](README.md) · **中文** · [逐日诊断](results/diagnose_strategy_s42/cases.csv) · [全部策略](results/joint_s42_01/summary.csv) · [交互报告文件](index.html)
+[English](README.md) · **中文** · **[打开交互报告](https://allennella.github.io/HGRI/#zh)** · [逐日诊断](results/diagnose_strategy_s42/cases.csv) · [全部策略](results/joint_s42_01/summary.csv)
 
 语音解码器在新的一天可能会犯更多错误。HGRI 研究的是，能否先用少量提示句识别今天的神经表征与历史参考有何差异，再据此判断应该调整哪些通道、采用哪种校正、调整多少。
 
