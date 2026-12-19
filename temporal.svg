@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="466" viewBox="0 0 1040 466">
+<rect width="1040" height="466" rx="14" fill="#f4f7f8"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, sans-serif" fill="#133744">
+<text x="30" y="39" font-weight="650" text-anchor="start" font-size="24" fill="#133744">Temporal repeatability and the effect of adding T2</text>
+<text x="30" y="69" font-weight="400" text-anchor="start" font-size="16" fill="#133744">Each dot represents one target day. Positive values mean fewer phoneme errors with T2.</text>
+<text x="197" y="111" font-weight="650" text-anchor="middle" font-size="17" fill="#133744">T12-H15   ·   n = 9</text>
+<path d="M63 379.0h268" stroke="#d1dee3"/>
+<text x="55" y="384.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">-150</text>
+<path d="M63 257.0h268" stroke="#708595"/>
+<text x="55" y="262.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">0</text>
+<path d="M63 135.0h268" stroke="#d1dee3"/>
+<text x="55" y="140.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">150</text>
+<text x="63.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.60</text>
+<text x="197.00000000000003" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.80</text>
+<text x="331.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">1.00</text>
+<circle cx="76.75" cy="209.83" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D08 · 0.621 · +58</title></circle>
+<circle cx="97.92" cy="257.00" r="6" stroke="white" fill="#7d8892" fill-opacity=".84"><title>t12.D09 · 0.652 · +0</title></circle>
+<circle cx="117.50" cy="259.44" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t12.D10 · 0.681 · -3</title></circle>
+<circle cx="110.53" cy="256.19" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D11 · 0.671 · +1</title></circle>
+<circle cx="103.70" cy="227.72" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D12 · 0.661 · +36</title></circle>
+<circle cx="128.00" cy="251.31" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D13 · 0.697 · +7</title></circle>
+<circle cx="168.74" cy="302.55" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t12.D14 · 0.758 · -56</title></circle>
+<circle cx="117.59" cy="169.16" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D15 · 0.681 · +108</title></circle>
+<circle cx="166.22" cy="209.01" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t12.D16 · 0.754 · +59</title></circle>
+<text x="528" y="111" font-weight="650" text-anchor="middle" font-size="17" fill="#133744">T15-H15   ·   n = 17</text>
+<path d="M394 379.0h268" stroke="#d1dee3"/>
+<text x="386" y="384.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">-150</text>
+<path d="M394 257.0h268" stroke="#708595"/>
+<text x="386" y="262.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">0</text>
+<path d="M394 135.0h268" stroke="#d1dee3"/>
+<text x="386" y="140.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">150</text>
+<text x="394.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.60</text>
+<text x="528.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.80</text>
+<text x="662.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">1.00</text>
+<circle cx="546.19" cy="252.93" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D01 · 0.827 · +5</title></circle>
+<circle cx="531.46" cy="248.87" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D02 · 0.805 · +10</title></circle>
+<circle cx="598.12" cy="232.60" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D03 · 0.905 · +30</title></circle>
+<circle cx="572.44" cy="260.25" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D04 · 0.866 · -4</title></circle>
+<circle cx="610.48" cy="254.56" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D05 · 0.923 · +3</title></circle>
+<circle cx="592.36" cy="245.61" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D06 · 0.896 · +14</title></circle>
+<circle cx="589.70" cy="278.96" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D07 · 0.892 · -27</title></circle>
+<circle cx="592.17" cy="352.97" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D08 · 0.896 · -118</title></circle>
+<circle cx="601.71" cy="276.52" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D09 · 0.910 · -24</title></circle>
+<circle cx="580.82" cy="257.81" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D10 · 0.879 · -1</title></circle>
+<circle cx="600.58" cy="280.59" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D11 · 0.908 · -29</title></circle>
+<circle cx="586.52" cy="352.97" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D12 · 0.887 · -118</title></circle>
+<text x="576.5227012791435" y="356.97333333333336" font-weight="650" text-anchor="end" font-size="14" fill="#bf5126">D12  −118</text>
+<circle cx="566.28" cy="232.60" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D13 · 0.857 · +30</title></circle>
+<circle cx="579.14" cy="279.77" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D14 · 0.876 · -28</title></circle>
+<circle cx="600.65" cy="261.88" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D25 · 0.908 · -6</title></circle>
+<circle cx="608.48" cy="248.87" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D26 · 0.920 · +10</title></circle>
+<circle cx="581.45" cy="238.29" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D27 · 0.880 · +23</title></circle>
+<text x="859" y="111" font-weight="650" text-anchor="middle" font-size="17" fill="#133744">T15-H30   ·   n = 13</text>
+<path d="M725 379.0h268" stroke="#d1dee3"/>
+<text x="717" y="384.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">-150</text>
+<path d="M725 257.0h268" stroke="#708595"/>
+<text x="717" y="262.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">0</text>
+<path d="M725 135.0h268" stroke="#d1dee3"/>
+<text x="717" y="140.0" font-weight="400" text-anchor="end" font-size="13" fill="#133744">150</text>
+<text x="725.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.60</text>
+<text x="859.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">0.80</text>
+<text x="993.0" y="402" font-weight="400" text-anchor="middle" font-size="14" fill="#133744">1.00</text>
+<circle cx="860.34" cy="260.25" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D15 · 0.802 · -4</title></circle>
+<circle cx="918.84" cy="230.97" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D16 · 0.889 · +32</title></circle>
+<circle cx="933.89" cy="265.95" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D17 · 0.912 · -11</title></circle>
+<circle cx="927.82" cy="283.03" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D18 · 0.903 · -32</title></circle>
+<circle cx="925.69" cy="296.85" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D19 · 0.900 · -49</title></circle>
+<circle cx="937.32" cy="279.77" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D20 · 0.917 · -28</title></circle>
+<circle cx="938.91" cy="284.65" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D21 · 0.919 · -34</title></circle>
+<circle cx="941.88" cy="246.43" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D22 · 0.924 · +13</title></circle>
+<circle cx="944.60" cy="251.31" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D23 · 0.928 · +7</title></circle>
+<circle cx="929.26" cy="248.87" r="6" stroke="white" fill="#00766e" fill-opacity=".84"><title>t15.D24 · 0.905 · +10</title></circle>
+<circle cx="918.72" cy="261.07" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D25 · 0.889 · -5</title></circle>
+<circle cx="929.38" cy="298.48" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D26 · 0.905 · -51</title></circle>
+<circle cx="898.96" cy="268.39" r="6" stroke="white" fill="#bf5126" fill-opacity=".84"><title>t15.D27 · 0.860 · -14</title></circle>
+<text x="520" y="444" font-weight="400" text-anchor="middle" font-size="17" fill="#133744">D06   ·   Mean within-day cosine similarity →</text>
+</g></svg>

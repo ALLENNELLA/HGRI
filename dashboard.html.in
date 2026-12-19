@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HGRI · Cross-day calibration | 跨天校准</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:24px 4% 60px;background:#f4f6f5;color:#172e3a;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{letter-spacing:.08em;font-size:13px;font-weight:700}button,select{padding:8px 12px;border:1px solid #acbabc;background:white;border-radius:7px;color:inherit;font:inherit;cursor:pointer;max-width:100%}
+header button{margin-left:auto}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;line-height:1.2}h2{font-size:21px;margin:0 0 10px}
+section{margin-top:20px;background:white;border-radius:13px;padding:20px;border:1px solid #dee5e3}p{margin:9px 0;color:#455c68}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e5eceb}th:first-child,td:first-child{text-align:left}th{color:#536976}tr.focus{background:#e0f3f0}svg{width:100%;display:block}b{color:#00746d}.scroll{overflow:auto}.tip{border-bottom:1px dotted;cursor:help}#key{font-size:14px}#note{background:#e0f3f0;padding:13px;border-radius:6px}.bad{color:#ac441f}
+@media(max-width:540px){section{padding:12px}body{font-size:14px}nav{gap:6px}select{padding:6px}#curve{min-width:540px}}
+</style>
+<header><span id="brand" class="tip">HGRI</span> / <span id="model" class="tip">CONFORMER</span> · SEED 42 <button id="lang">中文</button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<nav><select id="sc" aria-label="Scenario 场景"></select><select id="day" aria-label="Day 日期"></select></nav>
+<section><h2 id="question"></h2><p id="note"></p><div class="scroll" id="features"></div><p id="tier"></p><p id="fit"></p></section>
+<section><h2 id="curveTitle"></h2><nav><select id="a" aria-label="Strategy A 策略甲"></select><select id="b" aria-label="Strategy B 策略乙"></select><select id="metric" aria-label="Metric 指标"></select></nav>
+<p id="diff"></p><div class="scroll"><svg viewBox="0 0 850 265" id="curve" role="img"></svg></div><p id="axis"></p></section>
+<section><h2 id="decision"></h2><p id="ret"></p><p id="forward"></p></section>
+<section><h2 id="all"></h2><p id="key"></p><div class="scroll" id="results"></div><p id="foot"></p></section>
+<script>
+const db=__DATA__, $=id=>document.getElementById(id), txt=(id,t)=>$(id).textContent=t
+let zh=location.hash==='#zh'
+const L=(e,c)=>zh?c:e, num=n=>Number(n).toLocaleString('en-US'), sign=n=>(n>0?'+':'')+num(n)
+function opts(id,list,v){$(id).replaceChildren(...list.map(x=>new Option(x,x))); if(list.includes(v))$(id).value=v}
+function table(id,cols,rows){$(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([c,...cells])=>'<tr class="'+c+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function dates(d){opts('day',Object.keys(db[$('sc').value]),d);draw()}
+function draw(){
+ const x=db[$('sc').value][$('day').value],ms=x.methods, names=Object.keys(ms),t='T2+A5+S3+B2',u='A5+S3+B2'
+ for(let id of ['a','b'])opts(id,names,$(id).value||(id==='a'?t:u))
+ let idx=$('metric').selectedIndex;opts('metric',[L('Cumulative errors','累计错误数'),L('Cumulative PER (%)','累计 PER (%)')]);$('metric').selectedIndex=Math.max(idx,0)
+ const a=$('a').value,b=$('b').value, A=ms[a],B=ms[b],metric=$('metric').selectedIndex+1,delta=ms[t][3]-ms[u][3]
+ document.documentElement.lang=zh?'zh-CN':'en';txt('lang',L('中文','English'))
+ $('brand').title=L('Heterogeneity-Guided Neural Representation Intervention. Can reproducible shifts guide calibration of neural speech decoders?','异质性驱动的神经表征干预。研究跨天偏移的可重复性，以及能否据此选择校准方式，减少音素错误。')
+ $('model').title=L('Speech decoder using convolution and self-attention, trained with CTC.','结合卷积和自注意力的音素解码器，用 CTC 损失训练。')
+ txt('title',L('Can a repeatable shift guide calibration?','反复测到同一种偏移，就能选对校准方法吗？'))
+ txt('intro',L('H counts training days. Each day starts from a frozen historical checkpoint. Score ten prompts before using their labels. Lower phoneme error rate (PER) is better.','H 表示历史训练天数。每天从历史检查点出发，每 10 句先预测再开放提示标签。音素错误率（PER）越低越好。'))
+ txt('question',L('01   Temporal shift and the effect of T2','01   时间结构偏移和 T2 的实际收益'))
+ txt('note',L('D06 within-day cosine ','D06 日内平均余弦 ')+Number(x.features.D06[0]).toFixed(3)+L(' · Adding T2 to A5+S3+B2 changed errors from ','。在 A5+S3+B2 上增加 T2，全天错误数从 ')+num(ms[u][3])+' → '+num(ms[t][3])+' ('+sign(delta)+')')
+ const labels=L(['Baseline','Amplitude','Spatial','Temporal','Early','Middle','Late','Output'],['基线','幅值','空间','时间','浅层','中层','深层','输出'])
+ table('features',L(['Shift','Within','5th pct.','Cross-day ratio','Tier','Strength pct.'],['偏移','日内均值','第 5 百分位','跨日相对一致度','分级','强度百分位']),Object.entries(x.features).map(([k,v],i)=>[k==='D06'?'focus':'',k+' · '+labels[i],...v.slice(0,3).map(n=>n===''?'—':Number(n).toFixed(3)),v[3],(100*v[4]).toFixed(1)]))
+ txt('tier',L('50 draws of two disjoint sets of ten. I weak repeatability · II changed from previous eligible day · III similar direction · U insufficient previous data.','同日随机抽两组互不重叠的 10 句，重复 50 次。I 日内证据弱，II 与上次方向有变化，III 方向延续，U 缺少可靠的上次参照。'))
+ txt('fit',L('D06 measures autocorrelation. T2 adjusts four segment durations. This comparison leaves T1 open.','D06 测量句内自相关，T2 调整四段相对时长。此次比较没有检验 T1。'))
+ txt('curveTitle',L('02   Compare complete trajectories','02   比较两条完整轨迹'))
+ $('diff').innerHTML='<b>━ '+a+' · '+num(A[3])+'</b>　<span class="bad">━ '+b+' · '+num(B[3])+'</span>　Δ '+sign(A[3]-B[3])+L(' errors',' 个错误')
+ const max=Math.max(...[...A[6],...B[6]].map(r=>r[metric]),1),last=A[6].at(-1)[0],X=n=>65+n/last*745,Y=n=>225-200*n/max
+ let g=''
+ for(let i=0;i<=4;i++){let y=Y(max*i/4);g+='<path stroke="#dee7e8" d="M65 '+y+'h745"/><text x="55" text-anchor="end" y="'+(y+5)+'">'+(max*i/4).toFixed(metric===1?0:1)+'</text>';let n=Math.round(last*i/4);g+='<text x="'+X(n)+'" y="251" text-anchor="middle">'+n+'</text>'}
+ for(let [r,color] of [[B,'#ac441f'],[A,'#00746d']]){
+ g+='<polyline stroke="'+color+'" stroke-width="3" fill="none" points="'+r[6].map(v=>X(v[0])+','+Y(v[metric])).join(' ')+'"/>'
+ for(let v of r[6])g+='<circle r="3" fill="'+color+'" cx="'+X(v[0])+'" cy="'+Y(v[metric])+'"><title>'+v[0]+' · '+v[metric]+'</title></circle>'}
+ $('curve').innerHTML=g;txt('axis',L('Sentences scored →  ·  Includes the first ten and final short batch.','横轴为累计已评句数，包含首批和末尾不足 10 句的批次。'))
+ txt('decision',L('03   Explaining a day vs choosing in advance','03   全天解释与前 10 句决策'))
+ txt('ret',L('Full-day diagnostic rule picked ','全天事后诊断规则选择 ')+x.pick+' (#'+x.rank+'/18)'+L('. Best observed in this pool ∙ ','。候选池内事后最优为 ')+x.best)
+ txt('forward',x.meta?L('From sentence 11 · metadata ','从第 11 句计分。基础信息选择 ')+x.meta.join(' / ')+L(' errors · with diagnostics ',' 错，加入诊断选择 ')+x.direction.join(' / ')+L(' errors.',' 错。'):L('Warm-up day. No forward score.','历史积累日，无前推评分。'))
+ txt('all',L('04   All 20 trajectories','04   全部 20 条轨迹'))
+ const desc=L({A0:'No updates',A4:'Channel gain',A5:'Channel affine transform',S3:'Rank-8 spatial residual',T2:'Four-segment time warp',B2:'Full fine-tuning',B2x6:'Six steps of B2',RULE:'Cyclic trial and rollback without diagnostics'},{A0:'不更新',A4:'通道缩放',A5:'通道仿射',S3:'秩 8 空间残差',T2:'四段时间重映射',B2:'全参数微调',B2x6:'六步全参数微调',RULE:'循环试用及回退，不使用诊断'})
+ txt('key',Object.entries(desc).map(([k,v])=>k+' '+v).join(' · '))
+ table('results',L(['Method','Ins.','Del.','Sub.','Errors','Phones','PER','Steps'],['策略','插入','删除','替换','总错误','参考音素','PER','优化步数']),names.sort((m,n)=>ms[m][3]-ms[n][3]).map(m=>{let v=ms[m];return [[a,b].includes(m)?'focus':'','<span class="tip" title="'+m.split('+').map(k=>desc[k]).join(' + ')+'">'+m+'</span>',...v.slice(0,5).map(num),(100*v[3]/v[4]).toFixed(2)+'%',num(v[5])]}))
+ txt('foot',L('Single seed. Updates use three steps except B2x6. RULE can train two branches. Timing and compute differ.','单一种子。固定更新默认每轮三步，B2x6 每轮六步。RULE 可以训练两个分支，各策略耗时和计算量不同。'))
+}
+opts('sc',Object.keys(db),'t15_h15');$('sc').onchange=()=>dates();for(let id of ['day','a','b','metric'])$(id).onchange=draw
+$('lang').onclick=()=>{zh=!zh;location.hash=zh?'zh':'en';draw()};dates('t15.D12')
+</script></html>

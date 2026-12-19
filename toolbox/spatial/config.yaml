@@ -1,0 +1,13 @@
+detectors:
+  subspace_shift: Normalized Frobenius distance to historical PCA projectors
+tools:
+  S3:
+    name: Rank-8 channel mapping
+    targets: [subspace_shift, amplitude_shift]
+    operation: "X + (X @ down) @ up"
+    parameters: rank8
+  I03-center:
+    name: Riemannian recentering
+    targets: [subspace_shift]
+    operation: Recenter trial covariances in a 16-dimensional historical PCA space
+    parameters: statistical

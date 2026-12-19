@@ -1,0 +1,14 @@
+detectors:
+  amplitude_shift: RMS change in per-channel log standard deviation
+  baseline_shift: RMS change in per-channel mean
+tools:
+  A4:
+    name: Channel scaling
+    targets: [amplitude_shift]
+    operation: "exp(log_scale) * X"
+    parameters: channels
+  A5:
+    name: Channel affine correction
+    targets: [amplitude_shift, baseline_shift]
+    operation: "exp(log_scale) * X + bias"
+    parameters: twice_channels

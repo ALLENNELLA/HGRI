@@ -1,0 +1,13 @@
+detectors:
+  temporal_shift: RMS change in normalized within-trial correlations at lags 1, 5 and 10
+tools:
+  T1:
+    name: Global time scaling
+    targets: [temporal_shift]
+    operation: Resample the signal at a scale selected from 0.70 to 1.40 in steps of 0.05
+    parameters: grid
+  T2:
+    name: Local time warp
+    targets: [temporal_shift]
+    operation: Monotone interpolation with four learned segment durations
+    parameters: three_logits
