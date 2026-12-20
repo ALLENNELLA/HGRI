@@ -1,6 +1,6 @@
 # HGRI ｜异质性驱动的神经表征干预
 
-[English](README.md) · **中文** · [在线交互报告](https://allennella.github.io/HGRI/#zh) · [下载项目与交互报告](https://github.com/ALLENNELLA/HGRI/archive/refs/heads/main.zip)
+[English](README.md) · **中文** · [校准干预](https://allennella.github.io/HGRI/#zh) · [偏移诊断](https://allennella.github.io/HGRI/diagnosis.html#zh) · [下载项目与交互报告](https://github.com/ALLENNELLA/HGRI/archive/refs/heads/main.zip)
 
 HGRI 研究语音脑机接口的跨日校准。我们的目标是利用当天最初几次尝试发声时的神经记录，识别当前信号与历史解码模型之间的失配，据此选择校准方法，减少用户在全天使用过程中累积的音素识别错误。
 
@@ -113,7 +113,7 @@ T12 和 T15 为两位参与者的代号。H15 和 H30 分别表示用该参与�
 |D04 空间|9/9|17/17|13/13|
 |D06 时间|9/9|17/17|13/13|
 
-[逐日诊断量](results/diagnose_strategy_s42/diagnostics.csv) · [分级与阈值敏感性](results/diagnose_strategy_s42/tier_counts.csv)
+[逐日诊断量](HGRI/results/diagnose_strategy_s42/diagnostics.csv) · [分级与阈值敏感性](HGRI/results/diagnose_strategy_s42/tier_counts.csv)
 
 ### 5.2 固定校准方案的全天表现
 
@@ -130,7 +130,7 @@ T12 和 T15 为两位参与者的代号。H15 和 H30 分别表示用该参与�
 
 与三步 B2 相比，A5+S3+B2 在三个场景中分别降低了 3.41、1.66 和 2.94 个百分点。继续加入 T2 后，T12-H15 少错 210 个音素，两个 T15 场景分别多错 230 和 166 个。将 B2 增至六步后，它在两个 H15 场景中都超过了表内三步组合。六步组合尚未测试，相同步数下各方法的耗时也可能不同。
 
-[全部 20 条策略](results/joint_s42_01/summary.csv) · [逐日错误与开销](results/joint_s42_01/daily.csv) · [逐批曲线](results/joint_s42_01/windows.csv)
+[全部 20 条策略](HGRI/results/joint_s42_01/summary.csv) · [逐日错误与开销](HGRI/results/joint_s42_01/daily.csv) · [逐批曲线](HGRI/results/joint_s42_01/windows.csv)
 
 ### 5.3 事后诊断选出的方案离逐日最优有多远？
 
@@ -194,7 +194,7 @@ T12 和 T15 为两位参与者的代号。H15 和 H30 分别表示用该参与�
 <details>
 <summary>早期七策略实验为什么也接近逐日最优？</summary>
 
-[早期试验](results/phase2_s42/summary.csv)在另外 8 个目标日比较 A0、B2、A4、A5、S3、T2 和固定轮换，含补充参与者 T17。始终使用 B2 累计 35,951 错，七种策略每天取最低值为 35,917 错，差 34 个。该结果说明当时的候选集留给逐日选择的空间很小。这里的八项组合实验单独评价诊断规则。
+[早期试验](HGRI/results/phase2_s42/summary.csv)在另外 8 个目标日比较 A0、B2、A4、A5、S3、T2 和固定轮换，含补充参与者 T17。始终使用 B2 累计 35,951 错，七种策略每天取最低值为 35,917 错，差 34 个。该结果说明当时的候选集留给逐日选择的空间很小。这里的八项组合实验单独评价诊断规则。
 
 </details>
 
@@ -204,20 +204,25 @@ T12 和 T15 为两位参与者的代号。H15 和 H30 分别表示用该参与�
 
 **T15-H15 · D12** 的时间偏移方向在不同句组间的平均余弦为 0.887。规则推荐 T2+S3+B2，当天共 3,262 错，比最优的 A5+S3+B2 多 120 错。两套方案同时改变了时间和通道模块。为单独看 T2 的贡献，我们把它加到 A5+S3+B2 上，全天错误从 3,142 增至 3,260。该场景有 16 天满足 T2 推荐条件，在这个固定组合中只有 7 天加入 T2 后少错。
 
-![日内时间偏移重复性与加入 T2 后减少的音素错误数](temporal.zh.svg)
+![日内时间偏移重复性与加入 T2 后减少的音素错误数](HGRI/temporal.zh.svg)
 
 D06 测量不同时间间隔的相关性，T2 调整四段相对时长。两者可能涉及不同的信号变化。第 3.2 节的扰动实验将检验模型对实测方向是否敏感。另一个需要独立验证的问题是，沿真实方向校正能否比恒等初始化、打乱通道或反向校正更有效地减少后续未见句子的错误。
 
-[逐日规则选择](results/diagnose_strategy_s42/cases.csv) · [模块配对对照](results/diagnose_strategy_s42/ablation.csv)
+[逐日规则选择](HGRI/results/diagnose_strategy_s42/cases.csv) · [模块配对对照](HGRI/results/diagnose_strategy_s42/ablation.csv)
 
 ## 6. 查看与复核
 
-[在线打开交互报告](https://allennella.github.io/HGRI/#zh)，或下载并解压仓库，用浏览器打开根目录的 `index.html` 并选择「中文」。可按场景和日期查看 20 条校准轨迹、偏移分级与全天推荐。
+|交互页面|可以查看什么|离线入口|
+|---|---|---|
+|[校准干预](https://allennella.github.io/HGRI/#zh)|对比 20 条策略的逐批和累计错误曲线，查看试用与回退记录|`index.html`|
+|[偏移诊断](https://allennella.github.io/HGRI/diagnosis.html#zh)|查看八项诊断、事后推荐、候选排名和各模块的配对收益|`diagnosis.html`|
+
+下载并解压仓库后，直接用浏览器打开任一网页。切换页面会保留语言、场景和目标日。源码、实验表格和复核工具均在 [HGRI 目录](HGRI/) 中。
 
 <details>
 <summary>怎样复核第 5.3 节的八项候选？</summary>
 
-在[逐日错误表](results/joint_s42_01/days.csv)中取 B2、A5+B2、S3+B2、T2+B2、A5+S3+B2、T2+A5+B2、T2+S3+B2 和 T2+A5+S3+B2。按场景和日期与规则表的 `daily_pick` 对应，`daily_errors` 为所选方案的全天错误数，`regret8` 为它与八项最低值之差。场景最佳固定方案取列求和后的最小值，逐日最优取行最小值后求和。两者均除以该场景参考音素总数。交互页中的 18 项排名另含冻结主干和 A4 等方案。
+在[逐日错误表](HGRI/results/joint_s42_01/days.csv)中取 B2、A5+B2、S3+B2、T2+B2、A5+S3+B2、T2+A5+B2、T2+S3+B2 和 T2+A5+S3+B2。按场景和日期与规则表的 `daily_pick` 对应，`daily_errors` 为所选方案的全天错误数，`regret8` 为它与八项最低值之差。场景最佳固定方案取列求和后的最小值，逐日最优取行最小值后求和。两者均除以该场景参考音素总数。交互页中的 18 项排名另含冻结主干和 A4 等方案。
 
 </details>
 
@@ -231,9 +236,9 @@ RULE 依次尝试切换 A5、S3、T2 和 B2。试用方案在下一批严格少�
 使用 Python 3.10 或更高版本，在仓库根目录运行以下命令。
 
 ```bash
-python verify.py      # 复核公开结果表
-python dashboard.py   # 重建交互报告
-python figure.py      # 重建图表
+python HGRI/verify.py      # 复核公开结果表
+python HGRI/dashboard.py   # 重建两个交互页面
+python HGRI/figure.py      # 重建图表
 ```
 
-公开仓库用日编号替换实际日期。原始神经记录、提示句、标签、偏移向量、模型权重及外部解码器依赖未随仓库发布。上述命令用于复核结果和重建展示，完整训练需要原研究环境。详见[数据与复现说明](DATA.md)。
+公开仓库用日编号替换实际日期。原始神经记录、提示句、标签、偏移向量、模型权重及外部解码器依赖未随仓库发布。上述命令用于复核结果和重建展示，完整训练需要原研究环境。详见[数据与复现说明](HGRI/DATA.md)。

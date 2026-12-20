@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HGRI · __TITLE__</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f3b;--muted:#506575;--line:#d9e3e4;--accent:#006e65;--warm:#a94622}
+body{margin:0 auto;max-width:1150px;padding:0 4% 64px;background:#f5f7f6;color:var(--ink);font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.controls,.tabs,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
+#brand{font-size:20px;font-weight:800;letter-spacing:.05em}#model{letter-spacing:.09em;font-size:12px}
+.tabs{margin-left:auto;gap:6px}.tabs a,button{padding:7px 12px;border-radius:7px;text-decoration:none;font-weight:600;font-size:14px}
+.tabs a{color:var(--muted)}.tabs a[aria-current]{background:var(--ink);color:white}
+button,select{border:1px solid #b6c6c9;background:white;color:inherit;cursor:pointer;max-width:100%;font-family:inherit}
+select{border-radius:7px;padding:9px;font-size:15px}
+label{color:var(--muted);font-size:13px;display:grid;gap:4px}label select{color:var(--ink);font-weight:600}
+button:hover,.tabs a:not([aria-current]):hover{background:#e0efed}
+h1{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.035em;line-height:1.2;margin:30px 0 8px}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px}p{margin:8px 0;color:var(--muted)}nav{margin-top:17px}
+section,details{margin-top:18px;padding:22px;background:white;border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;font-weight:650}summary+p{margin-top:12px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #e5eceb}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}tr.focus{background:#e1f4ef}tr:hover td{background:#eff6f6}
+.good,b{color:var(--accent)}.bad{color:var(--warm)}.tip{border-bottom:1px dotted #829b9c;cursor:help}
+.legend{margin:15px 0;font-size:15px}.small,footer{color:var(--muted);font-size:13px}
+footer{margin-top:20px}svg{width:100%;display:block;min-width:540px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stats div{padding:12px 15px;background:#eff5f3;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.stats strong{display:block;font-size:clamp(17px,2vw,22px)}
+@media(max-width:660px){header,.controls,nav{gap:9px}header{padding:14px 0}#lang{margin-left:auto}.tabs{order:4;width:100%;margin:0}
+body{font-size:14px}h1{margin-top:22px}section,details{padding:14px}.stats{grid-template-columns:1fr;gap:6px}
+.stats div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px}
+.stats strong{text-align:right}h2{font-size:18px}th,td{padding:8px;font-size:13px}select{font-size:14px}}
+</style></head><body>
+<header><span id="brand" class="tip">HGRI</span> / <span id="model" class="tip">CONFORMER</span>
+<div class="tabs"><a id="intervention" href="index.html"></a><a id="diagnosis" href="diagnosis.html"></a></div>
+<button id="lang"></button></header>
+<main><h1 id="title"></h1><p id="intro"></p>
+<nav><label><span id="sText"></span><select id="sc"></select></label><label><span id="dText"></span><select id="day"></select></label><span class="small" id="context"></span></nav>
+<script>
+const db=__DATA__, view='__VIEW__'
+const $=id=>document.getElementById(id), txt=(id,t)=>$(id).textContent=t
+const initial=new URLSearchParams(location.hash.slice(1))
+let zh=initial.has('zh')
+const L=(en,cn)=>zh?cn:en,num=n=>Number(n).toLocaleString('en-US'),sign=n=>(n>0?'+':'')+num(n)
+function opts(id,list,selected,format=x=>x){
+ $(id).replaceChildren(...list.map(x=>new Option(format(x),x)))
+ if(list.includes(selected))$(id).value=selected
+}
+function table(id,cols,rows){
+ const head=cols.map(c=>'<th scope="col">'+c+'</th>').join('')
+ const body=rows.map(([c,...cells])=>'<tr class="'+c+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ $(id).innerHTML='<table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table>'
+}
+function stats(id,pairs){
+ $(id).innerHTML=pairs.map(([name,value])=>'<div><span class="small">'+name+'</span><strong>'+value+'</strong></div>').join('')
+}
+function describe(m){
+ const glossary=L({
+ A0:'No calibration',A4:'Positive gain per channel',A5:'A learned gain and offset for each channel',
+ S3:'Rank-8 residual mixing across channels',T2:'Warp four segments while preserving sentence duration',
+ B2:'Jointly fine-tune all decoder parameters',B2x6:'Six full fine-tuning steps per update',
+ RULE:'Cycle through module toggles and compare with a backup on the next batch'
+ },{
+ A0:'不校准',A4:'每个通道学习一个正的缩放系数',A5:'每个通道分别学习缩放系数和偏置',
+ S3:'将秩 8 的跨通道线性校正量加回输入',T2:'调整四段相对时长，保持整句长度不变',
+ B2:'同步微调整个解码器',B2x6:'每轮执行六步全参数微调',RULE:'循环试用模块开关，用下一批的表现决定保留或回退'
+ })
+ return m.split('+').map(k=>k+' · '+glossary[k]).join(' / ')
+}
+const method=m=>'<span class="tip" title="'+describe(m)+'">'+m+'</span>'
+function dates(day){opts('day',Object.keys(db[$('sc').value]),day,x=>x.split('.')[1]); draw()}
+function draw(){
+ const sc=$('sc').value,day=$('day').value,record=db[sc][day]
+ document.documentElement.lang=zh?'zh-CN':'en'
+ txt('sText',L('Scenario','场景'));txt('dText',L('Target day','目标日'));txt('lang',L('中文','English'))
+ txt('context',L('H = historical training days · Seed 42','H 表示历史训练天数 · 随机种子 42'))
+ txt('intervention',L('Interventions','校准干预'));txt('diagnosis',L('Diagnostics','偏移诊断'))
+ $(view).setAttribute('aria-current','page')
+ const suffix='#'+(zh?'zh':'en')+'&sc='+sc+'&day='+day
+ $('intervention').href='index.html'+suffix
+ $('diagnosis').href='diagnosis.html'+suffix
+ $('brand').title=L('Heterogeneity-Guided Neural Representation Intervention. Can repeatable shifts guide calibration of neural speech decoders across days?','异质性驱动的神经表征干预。研究跨日神经信号变化能否被可靠识别，并指导语音解码器校准，减少全天音素错误。')
+ $('model').title=L('A speech decoder combining convolution and self-attention, trained with CTC.','结合卷积和自注意力的音素解码器，用 CTC 损失训练。')
+ render(record)
+}
+</script>
+__BODY__
+</main><footer id="foot"></footer>
+<script>
+opts('sc',Object.keys(db),initial.get('sc')||'t15_h15',x=>x.toUpperCase().replace('_','-'))
+$('sc').onchange=()=>dates()
+$('day').onchange=draw
+$('lang').onclick=()=>{zh=!zh;draw();location.replace($(view).hash)}
+dates(initial.get('day')||'t15.D12')
+</script></body></html>

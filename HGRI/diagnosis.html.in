@@ -1,0 +1,54 @@
+<section>
+<h2 id="decision"></h2><div class="stats" id="summary"></div>
+<p id="ret"></p><p class="small" id="policy"></p>
+</section>
+<section>
+<h2 id="signal"></h2><div class="scroll" id="features"></div>
+<p id="tier" class="small"></p><p id="prev" class="small"></p>
+</section>
+<section>
+<h2 id="impact"></h2>
+<div class="controls"><label><span id="moduleText"></span><select id="module"></select></label>
+<span id="direction"></span></div>
+<div class="scroll" id="drop"></div><p class="small" id="fit"></p>
+</section>
+<details><summary id="ranking"></summary><p id="poolInfo"></p><div class="scroll" id="choices"></div></details>
+<script>
+function render(x){
+ txt('title',L('Shift diagnostics','跨日偏移诊断'))
+ txt('intro',L('Do repeatable shifts point to useful interventions? The rule uses recordings from the whole day for retrospective comparison.','同一天反复测到的偏移，能否帮助选出有效的干预？这里使用全天记录做事后分析。'))
+ const pool=Object.keys(x.errors).filter(m=>m.includes('B2')&&!m.includes('A4')).sort((a,b)=>x.errors[a]-x.errors[b])
+ const best=x.errors[pool[0]],picked=x.errors[x.pick],per=e=>(100*e/x.tokens).toFixed(2)+'%'
+ const winners=pool.filter(m=>x.errors[m]===best)
+ txt('decision',L('Retrospective recommendation','全天诊断推荐'))
+ stats('summary',[[L('Rule pick','推荐方案'),method(x.pick)],[L('Rank among eight','八项中的名次'),x.rank+' / 8'],[L('Extra errors vs best','比当日最优多错'),num(picked-best)]])
+ $('ret').innerHTML=L('Recommended trajectory','推荐轨迹')+' · '+num(picked)+' ('+per(picked)+')　'+L('Best of eight','八项事后最优')+' · '+winners.map(method).join(' / ')+' · '+num(best)+' ('+per(best)+')'
+ txt('policy',L('Start with B2. Add a module if the fifth percentile of within-day cosine is at least 0.30 and the historical strength percentile is at least 75. D01 or D02 triggers A5, D04 triggers S3 and D06 triggers T2.','从 B2 出发，日内余弦第 5 百分位达到 0.30 且强度达到历史第 75 百分位时加入模块。D01 或 D02 触发 A5，D04 触发 S3，D06 触发 T2。'))
+ txt('signal',L('Repeatability and persistence','日内重复性与跨日延续性'))
+ const labels=L(['Baseline','Amplitude','Spatial','Temporal','Early layer','Middle layer','Late layer','Output'],['通道基线','通道幅值','空间子空间','时间结构','浅层表征','中层表征','深层表征','输出概率'])
+ const keys=['D01','D02','D04','D06','early','middle','late','output']
+ const modules=['A5','A5','S3','T2']
+ const fmt=v=>v===''?'—':Number(v).toFixed(3)
+ table('features',L(['Diagnostic','Within','5th pct.','Cross-day ratio','Tier','Strength pct.','Triggers'],['诊断','日内均值','第 5 百分位','跨日相对一致度','分级','强度百分位','触发模块']),keys.map((k,i)=>{
+  const v=x.features[k],active=i<4&&v.strong==='True'
+  return [active?'focus':'',(i<4?k+' · ':'')+labels[i],fmt(v.within),fmt(v.q05),fmt(v.cross_ratio),v.tier,(100*v.pct).toFixed(1),active?method(modules[i]):'—']
+ }))
+ txt('tier',L('50 draws of two disjoint ten-sentence sets. I · weak within-day evidence. II · changed direction. III · persistent direction. U · insufficient previous reference. Only the four input diagnostics trigger modules.','同日随机抽两组互不重叠的 10 句，重复 50 次。I 表示日内证据弱，II 表示方向变化，III 表示方向延续，U 表示上次参照不足。只有前四项输入诊断参与规则选型。'))
+ txt('prev',L('Previous day under this historical model · ','同一历史模型下的上一目标日 · ')+(x.previous||'—'))
+ txt('impact',L('What did each module contribute?','每个模块实际贡献了多少？'))
+ txt('moduleText',L('Compare with and without','选择要对照的模块'))
+ const all=['T2','A5','S3','B2']
+ opts('module',all,$('module').value||'T2')
+ const chosen=$('module').value
+ const drop=m=>all.filter(k=>k!==m).join('+')
+ const value=x.drop[chosen]
+ $('direction').innerHTML=method(drop(chosen))+' → '+method(all.join('+'))+'　<b class="'+(value<0?'bad':'good')+'">'+L('Errors saved ','少错数 ')+sign(value)+'</b>'
+ table('drop',L(['Module','Rule','Errors without','Errors with','Errors saved'],['模块','规则选择','移除后错误','完整方案错误','加入后少错数']),all.map(k=>[k===chosen?'focus':'',method(k),k==='B2'?L('Always','固定启用'):x.flags[k]?L('Yes','推荐'):L('No','未推荐'),num(x.errors[drop(k)]),num(x.errors[all.join('+')]),sign(x.drop[k])]))
+ txt('fit',L('Positive values mean fewer errors with the module. Each pair compares two full-day trajectories from the same initial checkpoint. The full combination may differ from the rule pick.','少错数为正表示加入该模块有收益。比较的是同一起点的两条全天轨迹。这里的完整组合与上方的规则推荐方案可能不同。'))
+ txt('ranking',L('Compare the eight candidates','对照八个候选方案'))
+ txt('poolInfo',L('The broader 18-way comparison also includes frozen-backbone and A4 options. Rule rank ','扩大到含冻结主干和 A4 的 18 项时，推荐方案排名 ')+x.rank18+'/18 · '+L('Best ','最优 ')+x.best18)
+ table('choices',L(['Strategy','Errors','PER','Gap to best'],['校准方案','全天错误','PER','比最优多错']),pool.map(m=>[m===x.pick?'focus':'',method(m),num(x.errors[m]),per(x.errors[m]),num(x.errors[m]-best)]))
+ txt('foot',L('A tie for the lowest error count is a hit. The thresholds are exploratory.','最低错误数并列算命中。分级与触发阈值均为探索性设定。'))
+}
+$('module').onchange=draw
+</script>

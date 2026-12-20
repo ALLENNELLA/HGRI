@@ -1,21 +1,21 @@
 # Data and reproduction guide / 数据与复核
 
-[English results](README.md) · [中文结果](README.zh-CN.md)
+[English results](../README.md) · [中文结果](../README.zh-CN.md)
 
 ## Run locally / 本地运行
 
 From the repository root with Python 3.10+ / 在仓库根目录运行以下命令，仅需 Python 3.10 以上标准库。
 
 ```sh
-python verify.py
-python online_pilot/joint_rule.py
-python dashboard.py
-python figure.py
+python HGRI/verify.py
+python HGRI/online_pilot/joint_rule.py
+python HGRI/dashboard.py
+python HGRI/figure.py
 ```
 
-Open `index.html` offline. Use `#zh` for the Chinese view. The verification script recomputes cumulative edits, pooled PER, module differences, rule outcomes and selected future scores. It reads saved picks. Training the selector again requires the original vectors and date gaps.
+Open `index.html` for interventions or `diagnosis.html` for diagnostics from the repository root. Both work offline. Use `#zh` for the Chinese view. The verification script recomputes cumulative edits, pooled PER, module differences, rule outcomes and selected future scores. It reads saved picks. Training the selector again requires the original vectors and date gaps.
 
-离线打开 `index.html` 可切换中英文。脚本从逐批错误数核对累计值与场景 PER，检查规则判定、模块差和前推推荐的后续错误。脚本读取已有推荐记录，重新训练选择器还需原始向量和日期间隔。
+从仓库根目录离线打开 `index.html` 查看干预，打开 `diagnosis.html` 查看诊断。两页均可切换中英文。脚本从逐批错误数核对累计值与场景 PER，检查规则判定、模块差和前推推荐的后续错误。脚本读取已有推荐记录，重新训练选择器还需原始向量和日期间隔。
 
 ## Tables / 结果目录
 
@@ -50,6 +50,6 @@ All paths are under [results](results). Each directory preserves its own design.
 
 [模型接口](models)配合[工具库](toolbox)、[注册表](registry)、[执行器](executor)和[评价模块](evaluation)。连续校准、规则脚本、诊断前推分析见上方源码链接。本次实验没有使用大模型决策。
 
-The experiment scripts document the original research pipeline. They require external `cross_subject` and `src.model_a` code, pretrained models, recordings, private archives and scientific dependencies including PyTorch, NumPy, SciPy, h5py, PyYAML and RapidFuzz. Set `HGRI_PROJECT_ROOT` for the external project. Legacy study-specific day lists and audit paths were moved to `HGRI_PILOT_GROUPS`, `HGRI_EXTRA_VALIDATION_DAY`, `HGRI_PILOT_TRIALS`, `HGRI_AUDIT_DAY` and `HGRI_OFFLINE_TABLE`. The archived scripts expect the original layout. Use the root-level scripts above with this public export.
+The experiment scripts document the original research pipeline. They require external `cross_subject` and `src.model_a` code, pretrained models, recordings, private archives and scientific dependencies including PyTorch, NumPy, SciPy, h5py, PyYAML and RapidFuzz. Set `HGRI_PROJECT_ROOT` for the external project. Legacy study-specific day lists and audit paths were moved to `HGRI_PILOT_GROUPS`, `HGRI_EXTRA_VALIDATION_DAY`, `HGRI_PILOT_TRIALS`, `HGRI_AUDIT_DAY` and `HGRI_OFFLINE_TABLE`. The archived scripts expect the original layout. Use the commands above to check this public export.
 
 原实验脚本依赖外部模型、数据加载器、受控数据和中间文件。涉及具体日期和路径的设置已改为环境变量。公开结果删除了采集日期、精确日间隔、路径和检查点标识，未包含原始神经信号、逐句标签、逐句预测、模型权重和高维向量。公开复核范围为表格级一致性和图表重建，未在公开环境复跑训练。

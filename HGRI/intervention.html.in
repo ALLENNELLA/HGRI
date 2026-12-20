@@ -1,0 +1,61 @@
+<section>
+<h2 id="curveTitle"></h2>
+<div class="controls">
+<label><span id="aLabel"></span><select id="a"></select></label>
+<label><span id="bLabel"></span><select id="b"></select></label>
+<label><span id="mLabel"></span><select id="metric"></select></label>
+</div>
+<div class="legend" id="diff"></div>
+<div class="scroll"><svg viewBox="0 0 850 265" id="curve" role="img"></svg></div>
+<p class="small" id="axis"></p>
+</section>
+<section><h2 id="all"></h2><p id="key" class="small"></p><div class="scroll" id="results"></div></section>
+<details><summary id="rule"></summary><p class="small" id="explain"></p><div class="scroll" id="decisions"></div></details>
+<script>
+function render(x){
+ txt('title',L('Calibration across a day','全天校准效果'))
+ txt('intro',L('Each strategy starts from the same historical model. We score ten prompts before releasing their labels for training. Lower phoneme error rate (PER) is better.','每天各方案从同一历史模型出发。每 10 句先评分再开放标签，音素错误率（PER）越低越好。'))
+ txt('curveTitle',L('Compare two strategies','比较两种校准方案'))
+ txt('aLabel',L('Strategy A','方案 A'));txt('bLabel',L('Strategy B','方案 B'));txt('mLabel',L('Metric','指标'))
+ const ms=x.methods,names=Object.keys(ms)
+ for(const id of ['a','b']){
+  opts(id,names,$(id).value||(id==='a'?'T2+A5+S3+B2':'A5+S3+B2'))
+  $(id).title=describe($(id).value)
+ }
+ const labels=L(['Cumulative errors','Cumulative PER (%)','Batch errors','Batch PER (%)'],['累计错误数','累计 PER (%)','批内错误数','批内 PER (%)'])
+ opts('metric',['1','2','3','4'],$('metric').value,i=>labels[+i-1])
+ const a=$('a').value,b=$('b').value,A=ms[a],B=ms[b],metric=+$('metric').value
+ const per=metric%2===0,fmt=n=>per?n.toFixed(2)+'%':num(n)
+ const delta=A[3]-B[3],last=A[6].at(-1)[0]
+ $('diff').innerHTML='<b>━ '+method(a)+' · '+num(A[3])+'</b><span class="bad">┄ '+method(b)+' · '+num(B[3])+'</span><span>'+L('Full-day errors','全天错误数')+' · A − B = '+sign(delta)+'</span>'
+ const max=Math.max(...[...A[6],...B[6]].map(r=>r[metric]),1),X=n=>65+n/last*745,Y=n=>225-200*n/max
+ let g='<g fill="#506575" font-size="14">'
+ for(let i=0;i<=4;i++){
+  const y=Y(max*i/4),n=Math.round(last*i/4)
+  g+='<path stroke="#dee7e8" d="M65 '+y+'h745"/><text x="55" text-anchor="end" y="'+(y+5)+'">'+(max*i/4).toFixed(per?1:0)+'</text><text x="'+X(n)+'" y="251" text-anchor="middle">'+n+'</text>'
+ }
+ for(const [r,m,color,dash] of [[A,a,'#00746d','none'],[B,b,'#ac441f','7 5']]){
+  g+='<polyline stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" fill="none" points="'+r[6].map(v=>X(v[0])+','+Y(v[metric])).join(' ')+'"/>'
+ }
+ A[6].forEach((v,i)=>{
+  const w=B[6][i],left=i?(X(A[6][i-1][0])+X(v[0]))/2:65,right=i===A[6].length-1?810:(X(A[6][i+1][0])+X(v[0]))/2
+  g+='<circle r="3" fill="#00746d" cx="'+X(v[0])+'" cy="'+Y(v[metric])+'"/><circle r="2.5" fill="#ac441f" cx="'+X(v[0])+'" cy="'+Y(w[metric])+'"/>'
+  g+='<rect x="'+left+'" width="'+(right-left)+'" y="22" height="206" fill="transparent"><title>'+L('Sentence ','第 ')+v[0]+L('',' 句')+' · '+a+' '+fmt(v[metric])+' · '+b+' '+fmt(w[metric])+'</title></rect>'
+ })
+ $('curve').innerHTML=g+'</g>'
+ $('curve').setAttribute('aria-label',a+' / '+b+' · '+labels[metric-1])
+ txt('axis',L('Sentences scored →  ·  Hover over a batch for both values. The first ten and any short final batch count.','横轴为累计已评句数。悬停查看两种方案的批次数据，首批和尾批都计分。'))
+ txt('all',L('All 20 trajectories','全部 20 条校准轨迹'))
+ txt('key',L('Highlighted rows are plotted above. Hover over a method for implementation details.','高亮行对应上图的两种方案。鼠标停在方案名称上可查看实现方式。'))
+ table('results',L(['Strategy','Ins.','Del.','Sub.','Errors','Phones','PER','Steps'],['策略','插入','删除','替换','总错误','参考音素','PER','优化步数']),names.sort((m,n)=>ms[m][3]-ms[n][3]).map(m=>{
+  const v=ms[m]
+  return [[a,b].includes(m)?'focus':'',method(m),...v.slice(0,5).map(num),(100*v[3]/v[4]).toFixed(2)+'%',num(v[5])]
+ }))
+ const keeps=x.decisions.filter(r=>r[6]==='keep').length
+ txt('rule',L('RULE · '+keeps+' kept, '+(x.decisions.length-keeps)+' rolled back','RULE · 保留 '+keeps+' 次，回退 '+(x.decisions.length-keeps)+' 次'))
+ txt('explain',L('RULE compares a trial and an incumbent on the same next batch. Only a strict improvement is kept. Trial errors always count. This control uses no shift diagnostics.','两条分支在同一批新句子上评分，试用分支严格少错才保留。回退不抹去试用错误。这项对照没有使用偏移诊断。'))
+ table('decisions',L(['Sentences','Trial','Errors','Incumbent','Errors','Decision','Retained'],['句子区间','试用方案','试用错误','原方案','原方案错误','决定','保留方案']),x.decisions.map(([start,end,trial,inc,e,f,choice,next])=>['',(+start+1)+'–'+end,method(trial),e,method(inc),f,choice==='keep'?L('Keep','保留'):L('Rollback','回退'),method(next)]))
+ txt('foot',L('Fixed updates use three steps except B2x6. RULE may train two branches. Computation times differ.','固定方案默认每轮更新三步，B2x6 更新六步。RULE 可能训练两条分支，各方案耗时不同。'))
+}
+for(const id of ['a','b','metric'])$(id).onchange=draw
+</script>

@@ -1,6 +1,6 @@
 # HGRI · Heterogeneity-Guided Neural Representation Intervention
 
-**English** · [中文](README.zh-CN.md) · [Interactive report](https://allennella.github.io/HGRI/) · [Download the project and report](https://github.com/ALLENNELLA/HGRI/archive/refs/heads/main.zip)
+**English** · [中文](README.zh-CN.md) · [Interventions](https://allennella.github.io/HGRI/) · [Diagnostics](https://allennella.github.io/HGRI/diagnosis.html) · [Download the project and report](https://github.com/ALLENNELLA/HGRI/archive/refs/heads/main.zip)
 
 HGRI studies cross-day calibration in speech brain–computer interfaces. Our goal is to use neural recordings from a user's first few attempts to speak each day to identify a mismatch with a previously trained decoder, choose a calibration strategy and reduce the number of phoneme errors accumulated over the day.
 
@@ -113,7 +113,7 @@ The table counts target days passing the within-day repeatability check. Channel
 |D04 spatial|9/9|17/17|13/13|
 |D06 temporal|9/9|17/17|13/13|
 
-[Daily measurements](results/diagnose_strategy_s42/diagnostics.csv) · [Tiers and threshold sensitivity](results/diagnose_strategy_s42/tier_counts.csv)
+[Daily measurements](HGRI/results/diagnose_strategy_s42/diagnostics.csv) · [Tiers and threshold sensitivity](HGRI/results/diagnose_strategy_s42/tier_counts.csv)
 
 ### 5.2 Full-day performance of fixed strategies
 
@@ -130,7 +130,7 @@ The table shows representative strategies from the published experiment. Bold ma
 
 Compared with three-step B2, A5+S3+B2 reduced PER by 3.41, 1.66 and 2.94 percentage points. Adding T2 saved 210 errors in T12-H15 and added 230 and 166 errors in the T15 scenarios. Six-step B2 outperformed the three-step combinations shown in both H15 scenarios. Six-step combinations remain untested. Equal step counts can involve different runtimes.
 
-[All 20 strategies](results/joint_s42_01/summary.csv) · [Daily errors and costs](results/joint_s42_01/daily.csv) · [Batch curves](results/joint_s42_01/windows.csv)
+[All 20 strategies](HGRI/results/joint_s42_01/summary.csv) · [Daily errors and costs](HGRI/results/joint_s42_01/daily.csv) · [Batch curves](HGRI/results/joint_s42_01/windows.csv)
 
 ### 5.3 How close does the retrospective rule come to the daily oracle?
 
@@ -194,7 +194,7 @@ All three selection methods use the same eight candidates from Section 3.4. We c
 <details>
 <summary>Why did the earlier seven-strategy pilot also come close to its daily oracle?</summary>
 
-The [earlier pilot](results/phase2_s42/summary.csv) compared A0, B2, A4, A5, S3, T2 and a fixed rotation on a separate set of eight target days, including supplementary participant T17. Always using B2 made 35,951 errors. Choosing the best of the seven each day made 35,917, a difference of 34. That candidate set left little room for daily selection. The eight-way comparison above evaluates the diagnostic rule separately.
+The [earlier pilot](HGRI/results/phase2_s42/summary.csv) compared A0, B2, A4, A5, S3, T2 and a fixed rotation on a separate set of eight target days, including supplementary participant T17. Always using B2 made 35,951 errors. Choosing the best of the seven each day made 35,917, a difference of 34. That candidate set left little room for daily selection. The eight-way comparison above evaluates the diagnostic rule separately.
 
 </details>
 
@@ -204,20 +204,25 @@ The [earlier pilot](results/phase2_s42/summary.csv) compared A0, B2, A4, A5, S3,
 
 **T15-H15 · D12.** Temporal shift directions had a mean cosine similarity of 0.887 across sentence sets. The rule chose T2+S3+B2, which made 3,262 errors, 120 more than the winning A5+S3+B2. Those two strategies differ in both the temporal and channel modules. To isolate T2's contribution, we added it to A5+S3+B2. Full-day errors rose from 3,142 to 3,260. In this scenario the rule recommended T2 on 16 days. Adding T2 to this particular combination reduced errors on seven of them.
 
-![Within-day repeatability of temporal shifts and phoneme errors saved by adding T2](temporal.svg)
+![Within-day repeatability of temporal shifts and phoneme errors saved by adding T2](HGRI/temporal.svg)
 
 D06 measures correlations at several time lags. T2 changes the relative durations of four segments. They may capture different changes in the signal. The perturbation experiment in Section 3.2 will test the decoder's sensitivity to the measured direction. A separate question is whether correcting along that direction reduces errors on unseen sentences more than identity initialization, channel shuffling or reversing the correction.
 
-[Daily recommendations](results/diagnose_strategy_s42/cases.csv) · [Paired module contrasts](results/diagnose_strategy_s42/ablation.csv)
+[Daily recommendations](HGRI/results/diagnose_strategy_s42/cases.csv) · [Paired module contrasts](HGRI/results/diagnose_strategy_s42/ablation.csv)
 
 ## 6. Explore and verify
 
-[Open the interactive report](https://allennella.github.io/HGRI/) or extract the repository ZIP and open `index.html` in a browser. Select a scenario and date to inspect 20 calibration trajectories, diagnostic tiers and the full-day recommendation.
+|Interactive page|What to explore|Offline file|
+|---|---|---|
+|[Interventions](https://allennella.github.io/HGRI/)|Compare batch and cumulative errors for 20 strategies and inspect trial and rollback decisions|`index.html`|
+|[Diagnostics](https://allennella.github.io/HGRI/diagnosis.html)|Inspect eight diagnostics, retrospective recommendations, candidate rankings and matched module effects|`diagnosis.html`|
+
+Extract the repository ZIP and open either file in a browser. Switching pages preserves the language, scenario and target day. The [HGRI directory](HGRI/) contains the source, results and verification tools.
 
 <details>
 <summary>How to reproduce the eight-candidate comparison in Section 5.3</summary>
 
-Use the B2, A5+B2, S3+B2, T2+B2, A5+S3+B2, T2+A5+B2, T2+S3+B2 and T2+A5+S3+B2 columns in the [daily error table](results/joint_s42_01/days.csv). Match each scenario and day to `daily_pick` in the recommendations table. `daily_errors` gives the selected trajectory's error count and `regret8` its excess over the daily minimum. For the best fixed strategy, minimize the column sums. For the daily oracle, sum the row minima. Divide each by the scenario's total reference phoneme count. The dashboard's 18-way ranking also includes frozen-backbone and A4 options.
+Use the B2, A5+B2, S3+B2, T2+B2, A5+S3+B2, T2+A5+B2, T2+S3+B2 and T2+A5+S3+B2 columns in the [daily error table](HGRI/results/joint_s42_01/days.csv). Match each scenario and day to `daily_pick` in the recommendations table. `daily_errors` gives the selected trajectory's error count and `regret8` its excess over the daily minimum. For the best fixed strategy, minimize the column sums. For the daily oracle, sum the row minima. Divide each by the scenario's total reference phoneme count. The dashboard's 18-way ranking also includes frozen-backbone and A4 options.
 
 </details>
 
@@ -231,9 +236,9 @@ RULE cycles through toggling A5, S3, T2 and B2. It retains the trial only if it 
 Run these commands from the repository root with Python 3.10 or later.
 
 ```bash
-python verify.py      # Check the public results
-python dashboard.py   # Rebuild the interactive report
-python figure.py      # Regenerate the figures
+python HGRI/verify.py      # Check the public results
+python HGRI/dashboard.py   # Rebuild both interactive reports
+python HGRI/figure.py      # Regenerate the figures
 ```
 
-The public repository replaces calendar dates with day IDs. Raw recordings, prompts, labels, shift vectors, weights and external decoder dependencies are excluded. These commands verify the tables and rebuild the displays. Full training requires the original research environment. See [data and reproduction notes](DATA.md).
+The public repository replaces calendar dates with day IDs. Raw recordings, prompts, labels, shift vectors, weights and external decoder dependencies are excluded. These commands verify the tables and rebuild the displays. Full training requires the original research environment. See [data and reproduction notes](HGRI/DATA.md).
